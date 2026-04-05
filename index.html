@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veer Teja Public Sr. Sec. School, Sarla</title>
+   
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+   
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+   
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+       
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #991B1B;
+            --secondary-hover: #7F1D1D;
+            --bg-main: #FFFFFF;
+            --bg-alt: #F5F5F4;
+            --text-heading: #0F172A;
+            --text-body: #3F3F46;
+            --border: #E5E7EB;
+        }
+       
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+       
+        .font-heading {
+            font-family: 'Playfair Display', serif;
+        }
+       
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1rem;
+        }
+       
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+       
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-heading);
+        }
+       
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+       
+        .logo-text h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+       
+        .logo-text p {
+            font-size: 0.75rem;
+            color: #71717A;
+        }
+       
+        .nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+       
+        .nav a {
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            color: var(--text-body);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+       
+        .nav a:hover, .nav a.active {
+            color: var(--secondary);
+        }
+       
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+       
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+       
+        .btn-primary:hover {
+            background: var(--secondary-hover);
+        }
+       
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+       
+        .btn-outline:hover {
+            background: white;
+            color: var(--text-heading);
+        }
+       
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+       
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: url('https://static.prod-images.emergentagent.com/jobs/c4728f87-55c8-4f41-8985-3615dbf61799/images/2d6b16a9606969acf5d7bddf6d9253a4e96987791b8d6c6e1c11c28793bb9afd.png') center/cover;
+        }
+       
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.5), transparent);
+        }
+       
+        .hero-content {
+            position: relative;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+       
+        .hero-content .overline {
+            color: #F87171;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+       
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: white;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+        }
+       
+        .hero-content p {
+            color: #CBD5E1;
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+       
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+       
+        /* Stats Section */
+        .stats {
+            background: var(--text-heading);
+            padding: 4rem 2rem;
+        }
+       
+        .stats-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+       
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+       
+        .stat-icon {
+            font-size: 2rem;
+            color: #EF4444;
+            margin-bottom: 1rem;
+        }
+       
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+       
+        .stat-label {
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+       
+        /* Section Styles */
+        .section {
+            padding: 5rem 2rem;
+        }
+       
+        .section-alt {
+            background: var(--bg-alt);
+        }
+       
+        .section-dark {
+            background: var(--text-heading);
+            color: white;
+        }
+       
+        .section-red {
+            background: var(--secondary);
+            color: white;
+        }
+       
+        .section-blue {
+            background: var(--primary);
+            color: white;
+        }
+       
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+       
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+       
+        .section-header .overline {
+            color: var(--secondary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+       
+        .section-dark .section-header .overline {
+            color: #F87171;
+        }
+       
+        .section-header h2 {
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            color: var(--text-heading);
+            font-weight: 700;
+        }
+       
+        .section-dark .section-header h2,
+        .section-blue .section-header h2 {
+            color: white;
+        }
+       
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+       
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            transition: box-shadow 0.2s;
+        }
+       
+        .card:hover {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+       
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            background: #FEE2E2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+       
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--text-heading);
+            margin-bottom: 1rem;
+        }
+       
+        /* Gallery */
+        .gallery-filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+       
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: #F1F5F9;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+       
+        .filter-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+       
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+       
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+       
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+       
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+       
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0);
+            transition: background 0.3s;
+            display: flex;
+            align-items: flex-end;
+        }
+       
+        .gallery-item:hover .gallery-item-overlay {
+            background: rgba(0,0,0,0.5);
+        }
+       
+        .gallery-item-info {
+            padding: 1rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+       
+        .gallery-item:hover .gallery-item-info {
+            transform: translateY(0);
+        }
+       
+        /* Contact Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+       
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+       
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+       
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+       
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+       
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+       
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+       
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+        }
+       
+        .contact-item-icon {
+            width: 48px;
+            height: 48px;
+            background: #FEE2E2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            flex-shrink: 0;
+        }
+       
+        .contact-item h4 {
+            font-weight: 600;
+            color: var(--text-heading);
+            margin-bottom: 0.25rem;
+        }
+       
+        /* Footer */
+        .footer {
+            background: var(--text-heading);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+       
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+       
+        .footer h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+       
+        .footer a {
+            color: #94A3B8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: color 0.2s;
+        }
+       
+        .footer a:hover {
+            color: white;
+        }
+       
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            color: #64748B;
+            font-size: 0.9rem;
+        }
+       
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+       
+        .lightbox.active {
+            display: flex;
+        }
+       
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+       
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+       
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            padding: 1rem;
+            cursor: pointer;
+        }
+       
+        .lightbox-prev { left: 1rem; }
+        .lightbox-next { right: 1rem; }
+       
+        /* Page Hero */
+        .page-hero {
+            background: var(--text-heading);
+            padding: 6rem 2rem;
+        }
+       
+        .page-hero .overline {
+            color: #F87171;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+       
+        .page-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: white;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+       
+        .page-hero p {
+            color: #CBD5E1;
+            font-size: 1.1rem;
+            max-width: 700px;
+        }
+       
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+       
+        .two-col img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+       
+        /* Timeline */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+       
+        .timeline-item .year {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #EF4444;
+            margin-bottom: 1rem;
+        }
+       
+        .timeline-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+       
+        .timeline-item p {
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+       
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            overflow: hidden;
+        }
+       
+        .data-table th {
+            background: var(--text-heading);
+            color: white;
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+        }
+       
+        .data-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+       
+        /* Steps */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+        }
+       
+        .step-item {
+            text-align: center;
+            position: relative;
+        }
+       
+        .step-icon {
+            width: 64px;
+            height: 64px;
+            background: #FEE2E2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+       
+        .step-number {
+            position: absolute;
+            top: -8px;
+            left: calc(50% - 40px);
+            width: 32px;
+            height: 32px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+       
+        .step-item h3 {
+            font-size: 1rem;
+            color: var(--text-heading);
+            margin-bottom: 0.5rem;
+        }
+       
+        .step-item p {
+            font-size: 0.85rem;
+            color: var(--text-body);
+        }
+       
+        /* Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+       
+        .value-item {
+            text-align: center;
+        }
+       
+        .value-item .icon {
+            width: 64px;
+            height: 64px;
+            background: #FEE2E2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+       
+        .value-item h3 {
+            font-size: 1.1rem;
+            color: var(--text-heading);
+            margin-bottom: 0.5rem;
+        }
+       
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #10B981;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+       
+        .toast.error {
+            background: #EF4444;
+        }
+       
+        .toast.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+       
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+       
+        /* Page visibility */
+        .page {
+            display: none;
+        }
+       
+        .page.active {
+            display: block;
+        }
+       
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .two-col { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .timeline { grid-template-columns: repeat(2, 1fr); }
+            .steps-grid { grid-template-columns: repeat(3, 1fr); }
+            .values-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+       
+        @media (max-width: 640px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .timeline { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .values-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <div class="logo-icon">🎓</div>
+                <div class="logo-text">
+                    <h1 class="font-heading">Veer Teja Public</h1>
+                    <p>Sr. Sec. School, Sarla</p>
+                </div>
+            </a>
+            <nav class="nav">
+                <a href="#" onclick="showPage('home')" class="active" data-page="home">Home</a>
+                <a href="#" onclick="showPage('about')" data-page="about">About</a>
+                <a href="#" onclick="showPage('academics')" data-page="academics">Academics</a>
+                <a href="#" onclick="showPage('admissions')" data-page="admissions">Admissions</a>
+                <a href="#" onclick="showPage('gallery')" data-page="gallery">Gallery</a>
+                <a href="#" onclick="showPage('contact')" data-page="contact">Contact</a>
+            </nav>
+            <a href="#" class="btn btn-primary" onclick="showPage('admissions')">Apply Now</a>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <p class="overline">Welcome to Excellence</p>
+                <h1 class="font-heading">Veer Teja Public Sr. Sec. School</h1>
+                <p>Nurturing tomorrow's leaders with quality education, strong moral values, and a commitment to holistic development since 1995.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary" onclick="showPage('admissions')">Apply for Admission →</a>
+                    <a href="#" class="btn btn-outline" onclick="showPage('about')">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Announcements Marquee -->
+        <div id="announcements-marquee" style="background:#FEF3C7;border-top:1px solid #FCD34D;border-bottom:1px solid #FCD34D;padding:0.75rem 0;overflow:hidden;display:none;">
+            <div id="marquee-content" style="white-space:nowrap;animation:marquee 20s linear infinite;color:#991B1B;font-weight:500;"></div>
+        </div>
+
+        <!-- Stats -->
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value font-heading">1500+</div>
+                    <div class="stat-label">Students</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-value font-heading">50+</div>
+                    <div class="stat-label">Faculty Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-value font-heading">25+</div>
+                    <div class="stat-label">Years of Excellence</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value font-heading">98%</div>
+                    <div class="stat-label">Pass Rate</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Preview -->
+        <section class="section">
+            <div class="container">
+                <div class="two-col">
+                    <div>
+                        <p class="overline" style="color:var(--secondary);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:1rem;">About Our School</p>
+                        <h2 class="font-heading" style="font-size:2rem;color:var(--text-heading);margin-bottom:1.5rem;">Building Future Leaders Since 1995</h2>
+                        <p style="margin-bottom:1rem;">Veer Teja Public Sr. Sec. School is dedicated to providing quality education that combines academic excellence with character development.</p>
+                        <p style="margin-bottom:2rem;">We believe in nurturing every student's potential through personalized attention, innovative teaching methods, and a supportive learning environment.</p>
+                        <a href="#" onclick="showPage('about')" style="color:var(--secondary);font-weight:600;text-decoration:none;">Discover Our Story →</a>
+                    </div>
+                    <div style="position:relative;">
+                        <img src="https://static.prod-images.emergentagent.com/jobs/c4728f87-55c8-4f41-8985-3615dbf61799/images/84b435b3acf35309406a58c71eb96e24d805fff47598dbe8318fafac8f9ed6e3.png" alt="Students">
+                        <div style="position:absolute;bottom:-24px;left:-24px;background:var(--secondary);color:white;padding:1.5rem;">
+                            <div class="font-heading" style="font-size:2rem;font-weight:700;">25+</div>
+                            <div style="font-size:0.9rem;">Years of Excellence</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <p class="overline">Why Choose Us</p>
+                    <h2 class="font-heading">Excellence in Every Aspect</h2>
+                </div>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon">📖</div>
+                        <h3 class="font-heading">Academic Excellence</h3>
+                        <p>Comprehensive curriculum designed to foster critical thinking and academic growth.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">👨‍🏫</div>
+                        <h3 class="font-heading">Expert Faculty</h3>
+                        <p>Dedicated teachers with years of experience in nurturing young minds.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎯</div>
+                        <h3 class="font-heading">Holistic Development</h3>
+                        <p>Focus on sports, arts, and extracurricular activities alongside academics.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section section-blue" style="text-align:center;">
+            <div class="container">
+                <h2 class="font-heading" style="font-size:2rem;margin-bottom:1rem;">Ready to Join Our Family?</h2>
+                <p style="color:#BFDBFE;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto;">Give your child the gift of quality education. Admissions are now open for the new academic year.</p>
+                <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+                    <a href="#" class="btn" style="background:white;color:var(--primary);" onclick="showPage('admissions')">Start Application →</a>
+                    <a href="#" class="btn btn-outline" onclick="showPage('contact')">Contact Us</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="page-about" class="page">
+        <div class="page-hero">
+            <div class="container">
+                <p class="overline">About Us</p>
+                <h1 class="font-heading">Our Story</h1>
+                <p>For over 25 years, Veer Teja Public Sr. Sec. School has been committed to shaping the future of young minds through quality education and holistic development.</p>
+            </div>
+        </div>
+        <!-- Mission & Vision -->
+        <section class="section">
+            <div class="container">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+                    <div class="card">
+                        <div class="card-icon">🎯</div>
+                        <h3 class="font-heading">Our Mission</h3>
+                        <p id="mission-text">To provide comprehensive education that develops intellectual curiosity, critical thinking, and moral character in every student, preparing them to become responsible citizens and future leaders.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon" style="background:#DBEAFE;color:var(--primary);">👁️</div>
+                        <h3 class="font-heading">Our Vision</h3>
+                        <p id="vision-text">To be a leading educational institution that inspires excellence, nurtures talent, and creates global citizens who contribute positively to society.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Principal Message -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="two-col">
+                    <div style="position:relative;">
+                        <img src="https://images.unsplash.com/flagged/photo-1567347611511-a8db7dce144f?crop=entropy&cs=srgb&fm=jpg&w=800" alt="Principal">
+                        <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.8));padding:1.5rem;">
+                            <h3 style="color:white;font-weight:700;">Dr. Rajesh Kumar</h3>
+                            <p style="color:#CBD5E1;">Principal</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="overline" style="color:var(--secondary);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:1rem;">From the Principal's Desk</p>
+                        <h2 class="font-heading" style="font-size:2rem;color:var(--text-heading);margin-bottom:1.5rem;">A Message of Welcome</h2>
+                        <p id="principal-text" style="margin-bottom:1rem;">Welcome to Veer Teja Public Sr. Sec. School! As we embark on another exciting academic year, I am filled with pride at our school's achievements and enthusiasm for the opportunities that lie ahead.</p>
+                        <p style="margin-bottom:1rem;">Our dedicated faculty, state-of-the-art facilities, and comprehensive curriculum ensure that every student receives the best education possible.</p>
+                        <p>I invite you to explore what makes our school special and join our vibrant community of learners, thinkers, and achievers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Core Values -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="overline">What We Stand For</p>
+                    <h2 class="font-heading">Our Core Values</h2>
+                </div>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <div class="icon">❤️</div>
+                        <h3 class="font-heading">Integrity</h3>
+                        <p>We uphold honesty and strong moral principles in all our actions.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="icon">🎯</div>
+                        <h3 class="font-heading">Excellence</h3>
+                        <p>We strive for the highest standards in academics and character.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="icon">👥</div>
+                        <h3 class="font-heading">Community</h3>
+                        <p>We foster a supportive environment where everyone belongs.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="icon">⭐</div>
+                        <h3 class="font-heading">Innovation</h3>
+                        <p>We embrace new ideas and creative approaches to learning.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Timeline -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="section-header">
+                    <p class="overline">Our Journey</p>
+                    <h2 class="font-heading">Milestones</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="year font-heading">1995</div>
+                        <h3>Foundation</h3>
+                        <p>School established with a vision to provide quality education.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year font-heading">2000</div>
+                        <h3>Expansion</h3>
+                        <p>Added senior secondary section with science and commerce streams.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year font-heading">2010</div>
+                        <h3>Infrastructure</h3>
+                        <p>New campus with modern facilities and smart classrooms.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year font-heading">2020</div>
+                        <h3>Digital Learning</h3>
+                        <p>Integrated technology-enabled learning across all grades.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ACADEMICS PAGE -->
+    <div id="page-academics" class="page">
+        <div class="page-hero">
+            <div class="container">
+                <p class="overline">Academics</p>
+                <h1 class="font-heading">Academic Programs</h1>
+                <p>Comprehensive education from primary to senior secondary, following CBSE curriculum with focus on holistic development and academic excellence.</p>
+            </div>
+        </div>
+        <!-- Educational Levels -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="overline">Our Programs</p>
+                    <h2 class="font-heading">Educational Levels</h2>
+                </div>
+                <div class="cards-grid" style="grid-template-columns:repeat(2,1fr);">
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+                            <div>
+                                <h3 class="font-heading" style="margin-bottom:0.25rem;">Primary Section</h3>
+                                <p style="color:var(--secondary);font-weight:500;">Classes I - V</p>
+                            </div>
+                            <div style="font-size:2rem;">📚</div>
+                        </div>
+                        <p style="margin-bottom:1rem;">Foundation years focusing on building basic literacy, numeracy, and social skills through activity-based learning.</p>
+                        <ul style="list-style:none;font-size:0.9rem;">
+                            <li>→ Activity-based learning</li>
+                            <li>→ Foundational literacy</li>
+                            <li>→ Physical education</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+                            <div>
+                                <h3 class="font-heading" style="margin-bottom:0.25rem;">Middle Section</h3>
+                                <p style="color:var(--secondary);font-weight:500;">Classes VI - VIII</p>
+                            </div>
+                            <div style="font-size:2rem;">📚</div>
+                        </div>
+                        <p style="margin-bottom:1rem;">Transitional years developing critical thinking, subject knowledge, and co-curricular interests.</p>
+                        <ul style="list-style:none;font-size:0.9rem;">
+                            <li>→ Subject-focused learning</li>
+                            <li>→ Science laboratories</li>
+                            <li>→ Computer education</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+                            <div>
+                                <h3 class="font-heading" style="margin-bottom:0.25rem;">Secondary Section</h3>
+                                <p style="color:var(--secondary);font-weight:500;">Classes IX - X</p>
+                            </div>
+                            <div style="font-size:2rem;">📚</div>
+                        </div>
+                        <p style="margin-bottom:1rem;">Board preparation years with comprehensive curriculum following CBSE guidelines.</p>
+                        <ul style="list-style:none;font-size:0.9rem;">
+                            <li>→ CBSE curriculum</li>
+                            <li>→ Board exam preparation</li>
+                            <li>→ Career counseling</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+                            <div>
+                                <h3 class="font-heading" style="margin-bottom:0.25rem;">Senior Secondary</h3>
+                                <p style="color:var(--secondary);font-weight:500;">Classes XI - XII</p>
+                            </div>
+                            <div style="font-size:2rem;">📚</div>
+                        </div>
+                        <p style="margin-bottom:1rem;">Specialization years with stream-based education preparing students for higher education.</p>
+                        <ul style="list-style:none;font-size:0.9rem;">
+                            <li>→ Stream specialization</li>
+                            <li>→ Entrance exam coaching</li>
+                            <li>→ Career guidance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Streams -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <p class="overline">Senior Secondary</p>
+                    <h2 class="font-heading">Available Streams</h2>
+                </div>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon" style="background:#DBEAFE;color:#1E40AF;">⚗️</div>
+                        <h3 class="font-heading">Science Stream</h3>
+                        <p style="margin-bottom:1rem;">Physics, Chemistry, Biology/Mathematics with Computer Science option.</p>
+                        <div style="border-top:1px solid var(--border);padding-top:1rem;">
+                            <p style="font-weight:600;margin-bottom:0.5rem;font-size:0.9rem;">Subjects:</p>
+                            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                                <span style="background:#F1F5F9;padding:0.25rem 0.75rem;font-size:0.8rem;border-radius:999px;">Physics</span>
+                                <span style="background:#F1F5F9;padding:0.25rem 0.75rem;font-size:0.8rem;border-radius:999px;">Chemistry</span>
+                                <span style="background:#F1F5F9;padding:0.25rem 0.75rem;font-size:0.8rem;border-radius:999px;">Mathematics</span>
+                                <span style="background:#F1F5F9;padding:0.25rem 0.75rem;font-size:0.8rem;border-radius:999px;">Biology</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon" style="background:#D1FAE5;color:#047857;">📊</div>
+                        <h3 class="font-heading">Commerce Stream</h3>
+                        <p style="margin-bottom:1rem;">Business Studies, Accountancy, Economics with practical exposure.</p>
+                        <div style="border-top:1px solid var(--border);padding-top:1rem;">
+                            <p style="font-weight:600;margin-bottom:0.5rem;font-size:0.9rem;">Subjects:</p>
+                            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                                <span style="background:#F1F5F9;padding:0.25rem 0.75rem;font-size:0.8rem;border-radius:999px;">Accountancy</span>
+                                <span style="background:#F1F5F9;padding:0.25rem 0.75rem;font-size:0.8rem;border-radius:999px;">Business Studies</span>
+                                <span style="background:#F1F5F9;padding:0.25rem 0.75rem;font-size:0.8rem;border-radius:999px;">Economics</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon" style="background:#EDE9FE;color:#6D28D9;">🎨</div>
+                        <h3 class="font-heading">Arts Stream</h3>
+                        <p style="margin-bottom:1rem;">Humanities subjects with focus on critical thinking and expression.</p>
+                        <div style="border-top:1px solid var(--border);padding-top:1rem;">
+                            <p style="font-weight:600;margin-bottom:0.5rem;font-size:0.9rem;">Subjects:</p>
+                            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                                <span style="background:#F1F5F9;padding:0.25rem 0.75rem;font-size:0.8rem;border-radius:999px;">History</span>
+                                <span style="background:#F1F5F9;padding:0.25rem 0.75rem;font-size:0.8rem;border-radius:999px;">Political Science</span>
+                                <span style="background:#F1F5F9;padding:0.25rem 0.75rem;font-size:0.8rem;border-radius:999px;">Geography</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Extra-curricular -->
+        <section class="section section-blue" style="text-align:center;">
+            <div class="container">
+                <p class="overline" style="color:#93C5FD;">Beyond Academics</p>
+                <h2 class="font-heading" style="margin-bottom:2rem;">Extra-Curricular Activities</h2>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:800px;margin:0 auto;">
+                    <div style="background:rgba(255,255,255,0.1);padding:0.75rem;border-radius:4px;">Sports</div>
+                    <div style="background:rgba(255,255,255,0.1);padding:0.75rem;border-radius:4px;">Music & Dance</div>
+                    <div style="background:rgba(255,255,255,0.1);padding:0.75rem;border-radius:4px;">Art & Craft</div>
+                    <div style="background:rgba(255,255,255,0.1);padding:0.75rem;border-radius:4px;">Debate Club</div>
+                    <div style="background:rgba(255,255,255,0.1);padding:0.75rem;border-radius:4px;">Science Club</div>
+                    <div style="background:rgba(255,255,255,0.1);padding:0.75rem;border-radius:4px;">Drama</div>
+                    <div style="background:rgba(255,255,255,0.1);padding:0.75rem;border-radius:4px;">Robotics</div>
+                    <div style="background:rgba(255,255,255,0.1);padding:0.75rem;border-radius:4px;">NCC/NSS</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ADMISSIONS PAGE -->
+    <div id="page-admissions" class="page">
+        <div class="page-hero">
+            <div class="container">
+                <p class="overline">Join Our Family</p>
+                <h1 class="font-heading">Admissions Open</h1>
+                <p>Begin your child's journey towards excellence. Our admission process is designed to be transparent and straightforward.</p>
+                <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+                    <a href="#" class="btn btn-primary" onclick="showPage('contact')">📞 Enquire Now</a>
+                    <a href="#process" class="btn btn-outline">View Process</a>
+                </div>
+            </div>
+        </div>
+        <!-- Admission Process -->
+        <section class="section" id="process">
+            <div class="container">
+                <div class="section-header">
+                    <p class="overline">How to Apply</p>
+                    <h2 class="font-heading">Admission Process</h2>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">📝</div>
+                        <h3 class="font-heading">Application Form</h3>
+                        <p>Collect and fill the admission form from school office.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">📋</div>
+                        <h3 class="font-heading">Document Submission</h3>
+                        <p>Submit required documents including birth certificate.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">📅</div>
+                        <h3 class="font-heading">Entrance Test</h3>
+                        <p>Appear for the entrance test (Class II onwards).</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-icon">👥</div>
+                        <h3 class="font-heading">Parent Interview</h3>
+                        <p>Brief interaction with the admission committee.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">5</div>
+                        <div class="step-icon">💳</div>
+                        <h3 class="font-heading">Fee Payment</h3>
+                        <p>Complete admission by paying required fees.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Eligibility & Documents -->
+        <section class="section section-alt">
+            <div class="container">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;">
+                    <div>
+                        <p class="overline" style="color:var(--secondary);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:1rem;">Requirements</p>
+                        <h2 class="font-heading" style="font-size:1.75rem;color:var(--text-heading);margin-bottom:2rem;">Eligibility Criteria</h2>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Age Requirement</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Class I</td><td>5+ years as on 1st April</td></tr>
+                                <tr><td>Class II-V</td><td>Age appropriate with previous class completion</td></tr>
+                                <tr><td>Class VI-VIII</td><td>Age appropriate with previous class completion</td></tr>
+                                <tr><td>Class IX-X</td><td>Completed Class VIII/IX respectively</td></tr>
+                                <tr><td>Class XI</td><td>Passed Class X board examination</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <p class="overline" style="color:var(--secondary);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:1rem;">Documentation</p>
+                        <h2 class="font-heading" style="font-size:1.75rem;color:var(--text-heading);margin-bottom:2rem;">Required Documents</h2>
+                        <div class="card">
+                            <ul style="list-style:none;">
+                                <li style="padding:0.5rem 0;border-bottom:1px solid var(--border);">📄 Birth Certificate (Original + Photocopy)</li>
+                                <li style="padding:0.5rem 0;border-bottom:1px solid var(--border);">📄 Transfer Certificate from previous school</li>
+                                <li style="padding:0.5rem 0;border-bottom:1px solid var(--border);">📄 Report Card / Mark Sheet of previous class</li>
+                                <li style="padding:0.5rem 0;border-bottom:1px solid var(--border);">📷 Passport size photographs (4 copies)</li>
+                                <li style="padding:0.5rem 0;border-bottom:1px solid var(--border);">📄 Aadhar Card of student</li>
+                                <li style="padding:0.5rem 0;border-bottom:1px solid var(--border);">📄 Aadhar Card of parents</li>
+                                <li style="padding:0.5rem 0;border-bottom:1px solid var(--border);">📄 Address proof (Electricity bill / Ration card)</li>
+                                <li style="padding:0.5rem 0;">📄 Caste certificate (if applicable)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Fee Structure -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="overline">Fees</p>
+                    <h2 class="font-heading">Fee Structure</h2>
+                    <p style="color:var(--text-body);margin-top:1rem;">Transparent fee structure with no hidden charges. Concessions available for siblings and merit students.</p>
+                </div>
+                <div style="max-width:800px;margin:0 auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Level</th>
+                                <th>Admission Fee</th>
+                                <th>Monthly Tuition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Primary (I-V)</td><td>₹5,000</td><td>₹2,500/month</td></tr>
+                            <tr><td>Middle (VI-VIII)</td><td>₹6,000</td><td>₹3,000/month</td></tr>
+                            <tr><td>Secondary (IX-X)</td><td>₹7,500</td><td>₹3,500/month</td></tr>
+                            <tr><td>Sr. Secondary (XI-XII)</td><td>₹10,000</td><td>₹4,500/month</td></tr>
+                        </tbody>
+                    </table>
+                    <p style="text-align:center;font-size:0.9rem;color:#71717A;margin-top:1rem;">* Additional charges may apply for transportation, uniform, and books.</p>
+                </div>
+            </div>
+        </section>
+        <!-- Important Dates -->
+        <section class="section section-blue" style="text-align:center;">
+            <div class="container">
+                <p class="overline" style="color:#93C5FD;">Mark Your Calendar</p>
+                <h2 class="font-heading" style="margin-bottom:2rem;">Important Dates</h2>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:800px;margin:0 auto;">
+                    <div style="background:rgba(255,255,255,0.1);padding:1.5rem;border-radius:4px;">
+                        <div style="font-size:2rem;margin-bottom:1rem;">📅</div>
+                        <h3 style="margin-bottom:0.5rem;">Form Availability</h3>
+                        <p style="color:#93C5FD;">January - March</p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.1);padding:1.5rem;border-radius:4px;">
+                        <div style="font-size:2rem;margin-bottom:1rem;">📝</div>
+                        <h3 style="margin-bottom:0.5rem;">Entrance Test</h3>
+                        <p style="color:#93C5FD;">April (2nd Week)</p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.1);padding:1.5rem;border-radius:4px;">
+                        <div style="font-size:2rem;margin-bottom:1rem;">🎓</div>
+                        <h3 style="margin-bottom:0.5rem;">Classes Begin</h3>
+                        <p style="color:#93C5FD;">July (1st Week)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div id="page-gallery" class="page">
+        <div class="page-hero">
+            <div class="container">
+                <p class="overline">Photo Gallery</p>
+                <h1 class="font-heading">School Moments</h1>
+                <p>Explore the vibrant life at Veer Teja Public School through our photo gallery. From academic achievements to sports victories and cultural celebrations.</p>
+            </div>
+        </div>
+        <section class="section section-alt">
+            <div class="container">
+                <div class="gallery-filters">
+                    <button class="filter-btn active" onclick="filterGallery('All')">All</button>
+                    <button class="filter-btn" onclick="filterGallery('Campus')">Campus</button>
+                    <button class="filter-btn" onclick="filterGallery('Academics')">Academics</button>
+                    <button class="filter-btn" onclick="filterGallery('Sports')">Sports</button>
+                    <button class="filter-btn" onclick="filterGallery('Events')">Events</button>
+                </div>
+                <div class="gallery-grid" id="gallery-grid">
+                    <!-- Gallery items will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="page-contact" class="page">
+        <div class="page-hero">
+            <div class="container">
+                <p class="overline">Get in Touch</p>
+                <h1 class="font-heading">Contact Us</h1>
+                <p>Have questions about admissions or want to learn more about our school? We'd love to hear from you.</p>
+            </div>
+        </div>
+        <section class="section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div>
+                        <h2 class="font-heading" style="font-size:1.5rem;color:var(--text-heading);margin-bottom:2rem;">Send us a Message</h2>
+                        <form id="contact-form" onsubmit="submitContactForm(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" id="contact-name" placeholder="Enter your full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Class/Grade *</label>
+                                    <input type="text" id="contact-class" placeholder="e.g., Class 5 or Inquiry" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Phone Number *</label>
+                                    <input type="tel" id="contact-phone" placeholder="Enter 10-digit number" required pattern="[0-9]{10}">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address *</label>
+                                    <input type="email" id="contact-email" placeholder="your@email.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Message *</label>
+                                <textarea id="contact-message" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;" id="submit-btn">
+                                ✉️ Send Message
+                            </button>
+                        </form>
+                    </div>
+                    <div>
+                        <h2 class="font-heading" style="font-size:1.5rem;color:var(--text-heading);margin-bottom:2rem;">Contact Information</h2>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <div class="contact-item-icon">📍</div>
+                                <div>
+                                    <h4>Address</h4>
+                                    <p>Veer Teja Public Sr. Sec. School<br>Sarla Village, District Example<br>Rajasthan - 000000</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-item-icon">📞</div>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>Office: +91 98765 43210<br>Admissions: +91 98765 43211</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-item-icon">✉️</div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>General: info@veerteja.edu.in<br>Admissions: admissions@veerteja.edu.in</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-item-icon">🕐</div>
+                                <div>
+                                    <h4>Office Hours</h4>
+                                    <p>Monday - Friday: 8:00 AM - 4:00 PM<br>Saturday: 8:00 AM - 1:00 PM<br>Sunday: Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;">
+                    <div class="logo-icon">🎓</div>
+                    <div>
+                        <h4 class="font-heading" style="margin-bottom:0;">Veer Teja Public</h4>
+                        <p style="font-size:0.75rem;color:#94A3B8;">Sr. Sec. School, Sarla</p>
+                    </div>
+                </div>
+                <p style="color:#94A3B8;font-size:0.9rem;">Nurturing young minds with quality education, strong values, and a commitment to excellence since 1995.</p>
+            </div>
+            <div>
+                <h4 class="font-heading">Quick Links</h4>
+                <a href="#" onclick="showPage('about')">About</a>
+                <a href="#" onclick="showPage('academics')">Academics</a>
+                <a href="#" onclick="showPage('admissions')">Admissions</a>
+                <a href="#" onclick="showPage('gallery')">Gallery</a>
+                <a href="#" onclick="showPage('contact')">Contact</a>
+            </div>
+            <div>
+                <h4 class="font-heading">Contact Us</h4>
+                <p style="color:#94A3B8;font-size:0.9rem;margin-bottom:0.5rem;">📍 Sarla Village, Rajasthan</p>
+                <p style="color:#94A3B8;font-size:0.9rem;margin-bottom:0.5rem;">📞 +91 98765 43210</p>
+                <p style="color:#94A3B8;font-size:0.9rem;">✉️ info@veerteja.edu.in</p>
+            </div>
+            <div>
+                <h4 class="font-heading">Follow Us</h4>
+                <div style="display:flex;gap:0.75rem;">
+                    <a href="#" style="width:40px;height:40px;background:#334155;border-radius:50%;display:flex;align-items:center;justify-content:center;">📘</a>
+                    <a href="#" style="width:40px;height:40px;background:#334155;border-radius:50%;display:flex;align-items:center;justify-content:center;">🐦</a>
+                    <a href="#" style="width:40px;height:40px;background:#334155;border-radius:50%;display:flex;align-items:center;justify-content:center;">📷</a>
+                    <a href="#" style="width:40px;height:40px;background:#334155;border-radius:50%;display:flex;align-items:center;justify-content:center;">▶️</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Veer Teja Public Sr. Sec. School. All rights reserved.</p>
+            <a href="admin.html" style="color:#64748B;">Admin Login</a>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</button>
+        <img id="lightbox-img" src="" alt="">
+        <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <style>
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAC-PYrP1qVSkyIlPvEN4MUpUq2LTpjBKc",
+            authDomain: "veerteja.firebaseapp.com",
+            projectId: "veerteja",
+            storageBucket: "veerteja.firebasestorage.app",
+            messagingSenderId: "424171960928",
+            appId: "1:424171960928:web:8a7807ef95e393562ee105"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Default Gallery Images
+        const defaultGalleryImages = [
+            { id: 1, url: 'https://images.unsplash.com/photo-1720716430891-5e33d4d5a3c8?w=600', title: 'Sports Day', category: 'Sports' },
+            { id: 2, url: 'https://images.unsplash.com/photo-1758905458384-25ddb32be99b?w=600', title: 'School Building', category: 'Campus' },
+            { id: 3, url: 'https://images.unsplash.com/photo-1766506075730-f1d871df530a?w=600', title: 'Library', category: 'Academics' },
+            { id: 4, url: 'https://static.prod-images.emergentagent.com/jobs/c4728f87-55c8-4f41-8985-3615dbf61799/images/84b435b3acf35309406a58c71eb96e24d805fff47598dbe8318fafac8f9ed6e3.png', title: 'Students in Class', category: 'Academics' },
+            { id: 5, url: 'https://static.prod-images.emergentagent.com/jobs/c4728f87-55c8-4f41-8985-3615dbf61799/images/2d6b16a9606969acf5d7bddf6d9253a4e96987791b8d6c6e1c11c28793bb9afd.png', title: 'School Campus', category: 'Campus' },
+            { id: 6, url: 'https://images.unsplash.com/flagged/photo-1567347611511-a8db7dce144f?w=600', title: 'Annual Function', category: 'Events' }
+        ];
+
+        let galleryImages = [...defaultGalleryImages];
+        let currentFilter = 'All';
+        let currentLightboxIndex = 0;
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+           
+            document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+            document.querySelector(`.nav a[data-page="${pageId}"]`)?.classList.add('active');
+           
+            window.scrollTo(0, 0);
+           
+            if (pageId === 'gallery') {
+                renderGallery();
+            }
+        }
+
+        // Gallery Functions
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            const filtered = currentFilter === 'All' ? galleryImages : galleryImages.filter(img => img.category === currentFilter);
+           
+            grid.innerHTML = filtered.map((img, index) => `
+                <div class="gallery-item" onclick="openLightbox(${index})">
+                    <img src="${img.url}" alt="${img.title}">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-info">
+                            <h4 style="font-weight:600;">${img.title}</h4>
+                            <p style="font-size:0.9rem;opacity:0.8;">${img.category}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterGallery(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderGallery();
+        }
+
+        function openLightbox(index) {
+            const filtered = currentFilter === 'All' ? galleryImages : galleryImages.filter(img => img.category === currentFilter);
+            currentLightboxIndex = index;
+            document.getElementById('lightbox-img').src = filtered[index].url;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function navigateLightbox(direction) {
+            const filtered = currentFilter === 'All' ? galleryImages : galleryImages.filter(img => img.category === currentFilter);
+            currentLightboxIndex = (currentLightboxIndex + direction + filtered.length) % filtered.length;
+            document.getElementById('lightbox-img').src = filtered[currentLightboxIndex].url;
+        }
+
+        // Contact Form
+        async function submitContactForm(e) {
+            e.preventDefault();
+           
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerHTML = '⏳ Sending...';
+            submitBtn.disabled = true;
+
+            const formData = {
+                name: document.getElementById('contact-name').value.trim(),
+                class: document.getElementById('contact-class').value.trim(),
+                phone: document.getElementById('contact-phone').value.trim(),
+                email: document.getElementById('contact-email').value.trim(),
+                message: document.getElementById('contact-message').value.trim(),
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                status: 'unread'
+            };
+
+            try {
+                await db.collection('messages').add(formData);
+                showToast('Message sent successfully!', 'success');
+                document.getElementById('contact-form').reset();
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('Failed to send message. Please try again.', 'error');
+            } finally {
+                submitBtn.innerHTML = '✉️ Send Message';
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show ' + type;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Load Announcements
+        function loadAnnouncements() {
+            db.collection('announcements').orderBy('createdAt', 'desc').limit(5).onSnapshot(snapshot => {
+                if (!snapshot.empty) {
+                    const announcements = snapshot.docs.map(doc => doc.data().title);
+                    document.getElementById('marquee-content').innerHTML = announcements.map(a => `<span style="margin:0 2rem;">📢 ${a}</span>`).join(' • ');
+                    document.getElementById('announcements-marquee').style.display = 'block';
+                }
+            });
+        }
+
+        // Load Settings
+        function loadSettings() {
+            db.collection('settings').doc('school').onSnapshot(doc => {
+                if (doc.exists) {
+                    const data = doc.data();
+                    if (data.mission) document.getElementById('mission-text').textContent = data.mission;
+                    if (data.vision) document.getElementById('vision-text').textContent = data.vision;
+                    if (data.principalMessage) document.getElementById('principal-text').textContent = data.principalMessage;
+                }
+            });
+        }
+
+        // Load Gallery from Firebase
+        function loadGalleryFromFirebase() {
+            db.collection('gallery').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+                if (!snapshot.empty) {
+                    const firebaseImages = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    galleryImages = [...firebaseImages, ...defaultGalleryImages];
+                    if (document.getElementById('page-gallery').classList.contains('active')) {
+                        renderGallery();
+                    }
+                }
+            });
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const nav = document.querySelector('.nav');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            nav.style.position = 'absolute';
+            nav.style.top = '80px';
+            nav.style.left = '0';
+            nav.style.right = '0';
+            nav.style.background = 'white';
+            nav.style.flexDirection = 'column';
+            nav.style.padding = '1rem';
+            nav.style.boxShadow = '0 10px 40px rgba(0,0,0,0.1)';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAnnouncements();
+            loadSettings();
+            loadGalleryFromFirebase();
+            renderGallery();
+        });
+
+        // Close lightbox on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigateLightbox(-1);
+            if (e.key === 'ArrowRight') navigateLightbox(1);
+        });
+    </script>
+</body>
+</html>
